@@ -15,7 +15,7 @@ variable "is_old" {
 }
 variable "books" {
   # 리스트 타입
-  default = ["1","2"]
+  default = ["1", "2"]
 }
 variable "stations" {
   # map 타입
