@@ -109,7 +109,7 @@ resource "aws_instance" "ai-cp2-15-ec2" {
   # 키페어
   key_name = var.key_name
   # 서브넷
-  subnet_id = data.aws_subnets.default.ids[0] # a,b,c,d중 첫번재 a동
+  subnet_id = data.aws_subnets.default.ids[0] # a,b,c,d중 첫번재
   # 보안그룹
   vpc_security_group_ids = [
     aws_security_group.ai-cp2-15-sg.id
