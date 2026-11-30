@@ -46,3 +46,26 @@ output "books" {
 output "stations" {
   value = var.stations
 }
+
+
+#######################
+# *.tfvars 
+#######################
+variable "environment" {
+  # 수치타입
+  type = string # 타입 강제함
+  default = "dev"
+  description = "개발환경(dev->prod)"
+}
+variable "instance_count" {
+  # 수치타입
+  type = number
+  default = 1
+  description = "생성할 서버 개수"
+}
+output "environment" {
+  value = var.environment
+}
+output "instance_count" {
+  value = var.instance_count
+}
