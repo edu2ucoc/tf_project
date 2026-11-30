@@ -345,7 +345,28 @@ terraform -chdir=./tf-step2/infra workspace list
   default
 * dev
 
+# 추가 작업공간 생성
+terraform -chdir=./tf-step2/infra workspace new test
+terraform -chdir=./tf-step2/infra workspace new prod
+terraform -chdir=./tf-step2/infra workspace list
+---
+  default
+  dev
+* prod
+  test
 ```
+
+- 작업공간(물리적)은 동일, 상태(state)만 구분됨
+- 동일 인프라 구성 코드에서 상태(state)을 기반으로 다르게 구성할때 유용
+    - 완전 다른 코드로 구성하길 원하면 => 물리적으로 구분
+    - 동일 코드에서 상태에 따라 인스턴스 유형을 다르게 구성
+    ```
+    # main.tf, 맨 밑에 추가
+    
+
+    ```
+
+
 
 
 
