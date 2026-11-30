@@ -144,6 +144,10 @@ L ...
 ```
 
 # function 함수
+- 내장함수
+```
+https://developer.hashicorp.com/terraform/language/functions
+```
 
 # for_each (반복)
 
