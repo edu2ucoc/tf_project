@@ -394,8 +394,24 @@ terraform -chdir=./tf-step2/count workspace list
 
     ```
 
-
-
-
+- 워크스페이스 생성
+    - 테라폼 코드 1유형
+    - state는 환경별로 분리
+    - ec2(리소스)는 환경별로 분리
+    - 리소스 삭제는 환경별로 삭제
+```
+/
+L terraform.tfstate.d
+    L dev
+        L terraform.tfstate : apply 후 생성
+    L prod
+        L terraform.tfstate : apply 후 생성
+    L test
+        L terraform.tfstate : apply 후 생성
+```
 
 # state (리소스 상태 조회)
+- apply 이후 생성된 인프라 정보에 대한 조회
+```
+terraform -chdir=./basic state list
+```
