@@ -346,9 +346,10 @@ terraform -chdir=./tf-step2/infra workspace list
 * dev
 
 # 추가 작업공간 생성
-terraform -chdir=./tf-step2/infra workspace new test
-terraform -chdir=./tf-step2/infra workspace new prod
-terraform -chdir=./tf-step2/infra workspace list
+terraform -chdir=./tf-step2/count workspace new dev
+terraform -chdir=./tf-step2/count workspace new test
+terraform -chdir=./tf-step2/count workspace new prod
+terraform -chdir=./tf-step2/count workspace list
 ---
   default
   dev
@@ -361,9 +362,15 @@ terraform -chdir=./tf-step2/infra workspace list
     - 완전 다른 코드로 구성하길 원하면 => 물리적으로 구분
     - 동일 코드에서 상태에 따라 인스턴스 유형을 다르게 구성
     ```
-    # main.tf, 맨 밑에 추가
-    
+    # main.tf, 맨 밑에 추가   
+    ```
+- 실습
+    ```
+    # 워크스페이스 dev로 변경 -> state가 dev가 됨
+    terraform -chdir=./tf-step2/count workspace select dev  
 
+    # plan을 통해 생성될 리소스 instance_type 확인 => t3.micro
+    terraform -chdir=./tf-step2/count plan
     ```
 
 
