@@ -315,5 +315,38 @@ terraform -chdir=./tf-step2/count plan
 
 
 # workspace (작업 공간)
+- 작업 공간 관리
+```
+# 목록 조회
+terraform -chdir=./tf-step2/infra workspace list    
+---
+* default : 기본으로 만들어지는 workspace
+
+# 없는 작업 공간을 선택 -> dev 선택
+terraform -chdir=./tf-step2/infra workspace select dev
+---
+Workspace "dev" doesn't exist
+You can create this workspace with the "new" subcommand 
+or include the "-or-create" flag with the "select" subcommand.
+---
+
+# 생성 (기본, 개발, 테스트, 운영,.. 상태 지정)
+terraform -chdir=./tf-step2/infra workspace new dev
+---
+Created and switched to workspace "dev"!
+
+You're now on a new, empty workspace. Workspaces isolate their state,
+so if you run "terraform plan" Terraform will not see any existing state
+for this configuration.
+
+# 목록 확인
+terraform -chdir=./tf-step2/infra workspace list
+---
+  default
+* dev
+
+```
+
+
 
 # state (리소스 상태 조회)
