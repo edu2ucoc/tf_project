@@ -68,7 +68,7 @@ L readme.md
                 "B" = 100
             }        
         ```
-    - 외부에서 받아오는 값(*.tfvars), 입력값 대응(-var 옵션)
+    - 외부(tf이외 파일)에서 받아오는 값(*.tfvars), 입력값 대응(-var 옵션)
         - CLI 적용시 변수값 전달(테스트) => "-var" 적용
             ```
             terraform -chdir=./tf-step2/infra apply -var="age=99" -var="is_old=true"
@@ -79,4 +79,15 @@ L readme.md
             ...
             ```
         - tfvars : 외부에서 환경변수로 직접 설정한값 (기본값)
+            - terraform.tfvars 변수 추가
+            ```
+            # 기본적으로 읽어서 변수로 설정
+            environment     = "dev"
+            instance_count  = 1
+            age             = 50
+            ```
+            - 실행
+            ```
+            terraform -chdir=./tf-step2/infra apply
+            ```
         - tf 파일에서 중복되는 변수가 있다면 tf에서 커스텀
