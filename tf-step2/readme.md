@@ -1,7 +1,7 @@
 # 목표
 - 테라폼 작성시 사용하는 주요 문법
 
-# 구조
+# 구조1
 ```
 /tf-step2
 L infra
@@ -21,3 +21,26 @@ terraform -chdir="C:\Users\Dell 3571\Desktop\workspaces\tf_project\tf-step2\infr
 # cmd or mac terminal or git bash
 terraform -chdir=./tf-step2/infra init
 ```
+
+# 구조2
+```
+/tf-step2
+L infra
+    L version.tf
+    L provider.tf
+    L variable.tf                   : 변수 정의
+    L terraform.tfvars, dev.tfvars  : 변수 정의
+L readme.md
+```
+
+# 변수(variable)
+- 타입 -> 값의 형태로 결정
+    ```
+    string, number, bool, list, map, object
+    ```
+- 의미
+    - 재사용되는 값을 변수로 정의하여 일괄관리 활용
+        - 여러 tf 파일에 걸쳐서 사용 가능
+    - 외부에서 받아오는 값(*.tfvars), 입력값 대응(-var 옵션)
+        - tfvars : 외부에서 환경변수로 직접 설정한값 (기본값)
+        - tf 파일에서 중복되는 변수가 있다면 tf에서 커스텀
