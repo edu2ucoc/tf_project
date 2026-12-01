@@ -1,5 +1,7 @@
 # 목표시스템
 ```
+VPC CIDR (10.0.0.0/16), 멀티 AZ (X)
+
                     Internet
                         │
                 Internet Gateway
