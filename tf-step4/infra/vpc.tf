@@ -55,11 +55,14 @@ resource "aws_nat_gateway" "private" {
   tags = {
     Name = "ai-cp2-15-nat-gw"
   }
+  # was/db -> eip -> nat -> igw -> 인터넷 
   # EIP 할당 (nat에서 직접 연결함)
   allocation_id = aws_eip.private.id
   # 서브넷 연결
-  subnet_id = aws_subnet.private.id
+  subnet_id = aws_subnet.public.id
   # 명시적 의존성 표기 -> IGW가 선행적 생성된 후 진행
+  # NAT의 pull 행위는 IGW를 통해서 외부 인터넷으로 전달됨
+  # IGW가 선행적으로 구성되어야 함
   depends_on = [ 
     aws_internet_gateway.public
   ]
