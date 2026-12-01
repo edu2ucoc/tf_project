@@ -35,8 +35,19 @@ resource "aws_internet_gateway" "public" {
     vpc_id = aws_vpc.ai-cp2-15-vpc.id
 }
 # # 4. 라우트테이블 생성
-# resource "aws_route_table" "public" {  
-# }
+resource "aws_route_table" "public" {
+    # Name 태그
+    tags = {
+      Name = "ai-cp2-15-public-rt"
+    }
+    # vpc 설정
+    vpc_id = aws_vpc.ai-cp2-15-vpc.id
+    # 라우트 정보
+    route = {
+        cidr_block  = "0.0.0.0/0"    # 모든 대역폭
+        gateway_id  = aws_internet_gateway.public.id # IGW 설정
+    }
+}
 # # 5. 연결 생성
 # resource "aws_route_table_association" "public" {  
 # }
