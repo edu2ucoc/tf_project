@@ -31,7 +31,21 @@ resource "aws_internet_gateway" "public" {
   vpc_id = aws_vpc.ai-cp2-15-vpc.id
 }
 # 4. 라우트 테이블 (igw와 라우트테이블 연결)
+resource "aws_route_table" "public" {
+  tags = {
+    Name = "ai-cp2-15-public-rt"
+  }
+  vpc_id = aws_vpc.ai-cp2-15-vpc.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.public.id
+  }
+}
 # 5. 라우트 테이블과 퍼블릭 서브넷 연결
+resource "aws_route_table_association" "public" {
+  subnet_id      = aws_subnet.public.id
+  route_table_id = aws_route_table.public.id
+}
 # -----------------------------------------------
 # 6. 프라이빗 서브넷
 resource "aws_subnet" "private" { # 이름 교체
@@ -63,10 +77,24 @@ resource "aws_nat_gateway" "private" {
   # 명시적 의존성 표기 -> IGW가 선행적 생성된 후 진행
   # NAT의 pull 행위는 IGW를 통해서 외부 인터넷으로 전달됨
   # IGW가 선행적으로 구성되어야 함
-  depends_on = [ 
+  depends_on = [
     aws_internet_gateway.public
   ]
 }
 # 9. 라우트 테이블 (nat와 라우트테이블 연결)
+resource "aws_route_table" "private" {    # 이름 변경
+  tags = {
+    Name = "ai-cp2-15-private-rt"         # 이름 변경
+  }
+  vpc_id = aws_vpc.ai-cp2-15-vpc.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_nat_gateway.private.id # nat로 교체
+  }
+}
 # 10. 라우트 테이블과 프라이빗 서브넷 연결
+resource "aws_route_table_association" "private" {
+  subnet_id      = aws_subnet.private.id
+  route_table_id = aws_route_table.private.id
+}
 # -----------------------------------------------
