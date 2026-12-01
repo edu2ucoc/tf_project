@@ -23,11 +23,17 @@ resource "aws_subnet" "public" {
     # 가용영역(AZ) 지정 (리전+a|b|c|d) -> a동으로 지정 (설정) -> 서브넷 1세트만 만들겟다 의도
     availability_zone = "ap-northeast-2a"
     # 퍼블릭 IP 할당될수 있다 -> map 형태로 관리하겟다
-    map_public_ip_on_launch = true    
+    map_public_ip_on_launch = true
 }
 # # 3. IGW 생성
-# resource "aws_internet_gateway" "public" {
-# }
+resource "aws_internet_gateway" "public" {
+    # Name 태그
+    tags = {
+      Name = "ai-cp2-15-igw"
+    }
+    # vpc 설정
+    vpc_id = aws_vpc.ai-cp2-15-vpc.id
+}
 # # 4. 라우트테이블 생성
 # resource "aws_route_table" "public" {  
 # }
