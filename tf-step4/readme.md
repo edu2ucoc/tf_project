@@ -21,3 +21,31 @@
                                     │ mysql      │
                                     └────────────┘
 ```
+
+# 리소스 구성
+```
+AWS
+L VPC
+    L Internet Gateway
+        L public Route Table
+            L public subnet
+                L EC2 (web) - SG (22,80,443) - EIP
+    ------------------------------------------------
+    L Nat Gateway
+        L private Route Table
+            L private subnet
+                L EC2 (was) - SG (22,8000)
+                L EC2 (db)  - SG (22,3306)    or RDS
+```
+
+# 구성상 특징
+- 반복 
+    - locals, for_each, dynamic 활용
+- SG
+    - 반복
+        - SG (22,80,443)
+        - SG (22,8000)
+        - SG (22,3306)
+- EC2
+    - 반복
+        - 인스턴스 유형 상이 예측, 소속 서브넷, sg가 상이함
