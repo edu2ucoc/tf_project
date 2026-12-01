@@ -100,6 +100,10 @@
     - 커스텀 vpc
         - 직접 구성(스펙에 맞춰)
 
+## CIDR
+- VPC 구성시 IP 주소 범위 지정
+- CIDR(Classless Inter-Domain Routing) 규칙 지정 65536개 IP를 구성할수 있다.
+
 
 
 # 구조

@@ -1,11 +1,20 @@
 # 1. vpc 생성
 resource "aws_vpc" "ai-cp2-15-vpc" {
-  
+    # 이름 태그
+    tags = {
+      Name = "ai-cp2-15-vpc"
+    }
+    # IPv4 CIDR 블록
 }
-# 2. subnet 생성
-
-# 3. IGW 생성
-
-# 4. 라우트테이블 생성
-
-# 5. 연결 생성
+# # 2. subnet 생성 (public)
+# resource "aws_subnet" "public" {  
+# }
+# # 3. IGW 생성
+# resource "aws_internet_gateway" "public" {
+# }
+# # 4. 라우트테이블 생성
+# resource "aws_route_table" "public" {  
+# }
+# # 5. 연결 생성
+# resource "aws_route_table_association" "public" {  
+# }
