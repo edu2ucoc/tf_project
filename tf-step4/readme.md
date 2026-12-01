@@ -2,27 +2,25 @@
 ```
 VPC CIDR (10.0.0.0/16), 멀티 AZ (X)
 
-                    Internet
-                        │
-                Internet Gateway
-                        │
-                Public Route Table
-                        │
-      ┌─────────────────┴─────────────────┐
-      │                                   │
- Public Subnet (10.0.1.0/24)        Private Subnet (10.0.2.0/24) 
-      │                                   │
-      │                                   │
- ┌────────────┐                    ┌────────────┐
- │ Web EC2    │                    │ WAS EC2    │
- │ nginx      │     -(SSH)->       │ FastAPI    │
- └────────────┘                    └────────────┘
-                                          │
-                                    ┌────────────┐
-                                    │ DB EC2     │
-                                    │ mysql      │
-                                    └────────────┘
-```
+Internet
+   ^
+   |
+[IGW]
+   ^
+   |
+[Route Table]
+   ^
+   |
++----------------------------- VPC (10.0.0.0/16) -----------------------------+
+|                                                                              |
+|  Public Subnet (10.0.1.0/24)    -(SSH)->      Private Subnet (10.0.2.0/24)   |
+|  ---------------------------                 ------------------------------  |
+|  [ Web ]                                      [ WAS / DB ]                   |
+|  [ NAT Gateway + EIP ]                               |                       |
+|       |                                              |                       |
+|       +-------------------- outbound only <----------+                       |
+|                                                                              |
++------------------------------------------------------------------------------+
 
 # 리소스 구성
 ```
@@ -33,7 +31,7 @@ L VPC
             L public subnet
                 L EC2 (web) - SG (22,80,443) - EIP
     ------------------------------------------------
-    L Nat Gateway
+    L Nat Gateway (public subnet 소속)
         L private Route Table
             L private subnet
                 L EC2 (was) - SG (22,8000)
