@@ -1,0 +1,13 @@
+####################################
+# tf 구성시 반복적으로 배치되는 변수값, 상수값들
+####################################
+locals {
+  # 모든 리소스에 배치되는 프로젝트명, 구분값
+  project = "${var.my_id}-IaC-3tier-V1"
+  # 리소스에 반영되는 공용태그(커스텀 태그) 배치용
+  common_tags = {
+    Project = local.project
+    Environment = var.environment
+    ManageBy = "Terraform"
+  } 
+}

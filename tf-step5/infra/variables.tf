@@ -16,29 +16,19 @@ variable "instance_type" {
   description = "WEB/WAS 서비스의 EC2 인스턴스 유형"
   type        = string
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-# 2. ec2의 인스턴스 유형 변수로 정의
-
-
-# 3. pem파일등 키 이름 설정
-variable "key_name" {
-  default = "ai-cp2-25-key"
+variable "web_desired_capacity" {
+  default     = 2
+  description = "WEB 서비스의 EC2 인스턴스 개수"
+  type        = number
 }
-
-# 4. 관리자 표식
+variable "was_desired_capacity" {
+  default     = 2
+  description = "WAS 서비스의 EC2 인스턴스 개수"
+  type        = number
+}
 variable "my_id" {
-  default = "ai-cp2-15"
+  default     = "ai-cp2-15"
+  description = "인프라 관리자/프로젝트 관리 구분값"
+  type        = string
 }
+# rds-mysql 섹션
