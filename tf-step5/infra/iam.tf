@@ -4,3 +4,31 @@
 # 최대 보안, IAM 인증
 # IAM 기반 인증을 사용합니다. SSH 키, 배스천 호스트 또는 인바운드 포트를 열지 않고도 연결할 수 있습니다.
 ####################################
+
+# 1. 정책 조회 -> data
+#    Ec2의 정책
+data "aws_iam_policy_document" "ec2_assume" {
+  statement {
+    actions = ["sts:AssumeRole"]
+    # ec2 조회
+    principals {
+      type = "Service"
+      identifiers = ["ec2.amazon.com"] # s3.amazon.com => 서비스명.amazon.com
+    }
+  }
+}
+# 2. role 생성
+resource "aws_iam_role" "ec2_role" {
+    # 역활명(고유해야함 -> 본인 번호 개입)
+    name = "${local.project}-ec2-ssm-role"
+    # json 형태로 제공 
+    assume_role_policy = data.aws_iam_policy_document.ec2_assume.json
+}
+
+# 3. role(역활)에 정책을 연결 -> ssm 기능 추가
+resource "aws_iam_role_policy_attachment" "ssm" {
+  role       = aws_iam_role.ec2_role.name # 이름도 고유함
+  policy_arn = "arn:aws:iam::aws:policy/AmazonSSMManagedInstanceCore"
+}
+
+# 4. 프로필 요구시 프로필 구성
