@@ -57,7 +57,7 @@ Github -> Githb Action : CI / ArgoCD : CD -> ECR/EKS 관여
     - 향후 쿠버네티스로 대체되는 구조 고려
 
 # 구성도
-- 트레픽 이동 중심 표현
+- 트레픽 이동 중심 표현 -> `ec 앞에 오토스케일링, 로드벨런서 배치된다, 멀티AZ`
 ```
 Internet (외부망, 퍼블릭, 인터넷)
    │
@@ -78,13 +78,13 @@ RDS MySQL Multi-AZ (고가용성, db 용량이 부족 -> 자동증가 설정-> A
 └─ Standby
 ```
 
-- 네트워크 중심 구조
+- 네트워크 중심 구조 -> `멀티 AZ 고려 설계`
 ```
 ap-northeast-2a               ap-northeast-2c
 ───────────────────────────────────────────────
 Public-A                       Public-C
 ├─ Public ALB                  ├─ Public ALB
-└─ NAT Gateway-A               └─ NAT Gateway-C
+└─ (-)NAT Gateway-A            └─ (-)NAT Gateway-C
 
 App-Private-A                  App-Private-C
 ├─ WEB ASG                     ├─ WEB ASG
