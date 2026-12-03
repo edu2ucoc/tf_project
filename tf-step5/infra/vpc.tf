@@ -16,35 +16,35 @@ resource "aws_vpc" "main" {
 ## 2-1. public alb/nat(x) subnet   - alb, nat gateway(x)
 resource "aws_subnet" "public" {
   # 반복 세팅 => cidr블럭 n개준비 -> multi az, tag 순서대로 세팅되게 구성
-  for_each              = local.public_subnets
-  availability_zone     = local.azs[each.key]
+  for_each          = local.public_subnets
+  availability_zone = local.azs[each.key]
   tags = {
     Name = "${local.project}-public-${upper(each.key)}"
   }
   vpc_id                  = aws_vpc.main.id
-  cidr_block              = each.value  
+  cidr_block              = each.value
   map_public_ip_on_launch = true # public
 }
 ## 2-2. private application subnet - web, internal alb, was
 resource "aws_subnet" "app" {
-  for_each              = local.app_subnets
-  availability_zone     = local.azs[each.key]
+  for_each          = local.app_subnets
+  availability_zone = local.azs[each.key]
   tags = {
     Name = "${local.project}-app-${upper(each.key)}"
   }
   vpc_id                  = aws_vpc.main.id
-  cidr_block              = each.value  
+  cidr_block              = each.value
   map_public_ip_on_launch = false # private
 }
 ## 2-3. private db/rds subnet      - rds/db
 resource "aws_subnet" "db" {
-  for_each              = local.db_subnets
-  availability_zone     = local.azs[each.key]
+  for_each          = local.db_subnets
+  availability_zone = local.azs[each.key]
   tags = {
     Name = "${local.project}-db-${upper(each.key)}"
   }
   vpc_id                  = aws_vpc.main.id
-  cidr_block              = each.value  
+  cidr_block              = each.value
   map_public_ip_on_launch = false # private
 }
 
@@ -74,45 +74,45 @@ resource "aws_route_table_association" "public" {
   route_table_id = aws_route_table.public.id
 }
 
-# 6. (x) eip
-resource "aws_eip" "nat" {
-  for_each = local.azs # a존, c존 각각 ip할당
-  domain = "vpc"
-  tags = {
-    Name = "${local.project}-nat-eip-${upper(each.key)}"
-  }
-}
-# 7. (x) nat gateway
-resource "aws_nat_gateway" "nat" {
-  for_each      = local.azs # a존, c존 각각 nat할당
-  allocation_id = aws_eip.nat[each.key].id
-  subnet_id     = aws_subnet.public[each.key].id
-  tags = {
-    Name = "${local.project}-nat-gw-${upper(each.key)}"
-  }
-  depends_on = [
-    aws_internet_gateway.public
-  ]
-}
-# 8. private route table - nat (x), was는 ok
-resource "aws_route_table" "app" {
-  for_each = local.azs
-  tags = {
-    Name = "${local.project}-private-rt-${upper(each.key)}" 
-  }
-  vpc_id = aws_vpc.main.id
-  # az별로 라우트테이블과 nat 연결
-  route {
-    cidr_block = "0.0.0.0/0"
-    gateway_id = aws_nat_gateway.nat[each.key].id
-  }
-}
-# 9. private route table association
-resource "aws_route_table_association" "app" {
-  for_each       = aws_subnet.app
-  subnet_id      = each.value.id
-  route_table_id = aws_route_table.app[each.key].id
-}
+# # 6. (x) eip
+# resource "aws_eip" "nat" {
+#   for_each = local.azs # a존, c존 각각 ip할당
+#   domain   = "vpc"
+#   tags = {
+#     Name = "${local.project}-nat-eip-${upper(each.key)}"
+#   }
+# }
+# # 7. (x) nat gateway
+# resource "aws_nat_gateway" "nat" {
+#   for_each      = local.azs # a존, c존 각각 nat할당
+#   allocation_id = aws_eip.nat[each.key].id
+#   subnet_id     = aws_subnet.public[each.key].id
+#   tags = {
+#     Name = "${local.project}-nat-gw-${upper(each.key)}"
+#   }
+#   depends_on = [
+#     aws_internet_gateway.public
+#   ]
+# }
+# # 8. private route table - nat (x), was는 ok
+# resource "aws_route_table" "app" {
+#   for_each = local.azs
+#   tags = {
+#     Name = "${local.project}-private-rt-${upper(each.key)}"
+#   }
+#   vpc_id = aws_vpc.main.id
+#   # az별로 라우트테이블과 nat 연결
+#   route {
+#     cidr_block = "0.0.0.0/0"
+#     gateway_id = aws_nat_gateway.nat[each.key].id
+#   }
+# }
+# # 9. private route table association
+# resource "aws_route_table_association" "app" {
+#   for_each       = aws_subnet.app
+#   subnet_id      = each.value.id
+#   route_table_id = aws_route_table.app[each.key].id
+# }
 
 # 10. private route table - rds/db
 # 11. private route table association
