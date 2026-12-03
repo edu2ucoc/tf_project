@@ -115,4 +115,17 @@ resource "aws_route_table_association" "public" {
 # }
 
 # 10. private route table - rds/db
+#     RDS 인스턴스는 1개만 사용, 서브넷 2개 사용한다면
+#     a존의 was와 c존의 was는 각각 rds에 접속 가능(쿼리 가능) 해아함
+resource "aws_route_table" "db" {
+  tags = {
+    Name = "${local.project}-db-rt"
+  }
+  vpc_id = aws_vpc.main.id 
+}
 # 11. private route table association
+resource "aws_route_table_association" "db" {
+  for_each       = aws_subnet.db
+  subnet_id      = each.value.id
+  route_table_id = aws_route_table.db.id
+}
