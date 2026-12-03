@@ -115,8 +115,9 @@ L infra
     L [v]sg.tf         : 보안그룹, alb, web, interal alb, was, db
     L [v]alb.tf        : 로드벨런서 신규
     L [*]asg.tf        : 오토 스케일링 그룹 신규 -> 장애 발생시 대응 시나리오 반영 -> 조건 부여 
-    L launch_template.tf    : ec2 구성
-    L data.tf          : 데이터 조회 전용 
+    L [*]launch_template.tf    : ec2 구성
+    L [v]data.tf       : 데이터 조회 전용 
+    L iam.tf           : 권한, 역활, 정책, 프로필등 구성 용도
     
     
     
