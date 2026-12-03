@@ -44,6 +44,17 @@ resource "aws_lb_target_group" "web" {
 }
 # 3. 80요청->전달, 리슨너 구성
 resource "aws_lb_listener" "public_http" {
+    port = 80
+    protocol = "HTTP"
+    # arn : (Amazon Resource Name) : 리소스 식별하는 고유한 이름(식별자)
+    #       리전, 서비스명, 계정, 리소스 정보 세팅
+    # id  : 리소스 고유한 번호값
+    load_balancer_arn = aws_lb.public.arn
+    # 요청 -> ALB -> forward(전달) -> web 전달됨
+    default_action {    
+      type = "forward"
+      target_group_arn = aws_lb_target_group.web.arn
+    }
 }
 
 
@@ -93,4 +104,12 @@ resource "aws_lb_target_group" "was" {
 }
 # 6. 8000요청->전달, 리슨너 구성
 resource "aws_lb_listener" "internal_http" {
+    port = 8000
+    protocol = "HTTP"
+    load_balancer_arn = aws_lb.internal.arn
+    # web 요청 -> internal ALB -> forward(전달) -> was 전달됨
+    default_action {    
+      type = "forward"
+      target_group_arn = aws_lb_target_group.was.arn
+    }
 }
