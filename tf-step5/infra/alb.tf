@@ -5,7 +5,7 @@
 # 1. LB 생성
 resource "aws_lb" "public" {
     load_balancer_type  = "application"
-    name                = "${local.project}-public-alb"
+    name                = "${local.project}-p-alb"
     internal            = false # 인터넷 경계, 인터넷 경계 트레픽
     # 보안그룹
     security_groups     = [ aws_security_group.public_alb.id ] 
@@ -65,7 +65,7 @@ resource "aws_lb_listener" "public_http" {
 # 4. LB 생성
 resource "aws_lb" "internal" {  
     load_balancer_type  = "application"
-    name                = "${local.project}-intenal-alb"
+    name                = "${local.project}-i-alb"
     internal            = true # 내부용
     # 보안그룹
     security_groups     = [ aws_security_group.internal_alb.id ] 
