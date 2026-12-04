@@ -17,4 +17,42 @@
             - 데이터 플레인 (워커   노드) > 실제 컨테이너 어플리케이션 구동/실제 일을 하는 역활 > auto mode 사용시 집중적 커스텀 영역
 
 # 쿠버네티스 구조
-- 
+- 쿠버네티스 중심 기반 구성
+![쿠버네티스 중심 기반 구성](./쿠버네티스구조_2.png)
+
+- AWS EKS 중심 기반 구성
+![AWS EKS 중심 기반 구성](./쿠버네티스구조_1.png)
+
+# 트레픽 흐름도
+```
+                         Internet
+                            │
+                            ▼
+                 AWS Application Load Balancer
+                            │
+                      Kubernetes Ingress
+                            │
+                            ▼
+                    WEB Service(ClusterIP)
+                            │
+                ┌───────────┴───────────┐
+                ▼                       ▼
+          WEB Pod 1                 WEB Pod 2
+        Nginx Container           Nginx Container
+                │
+                └───────────┬───────────┘
+                            │
+                            ▼
+                    WAS Service(ClusterIP)
+                            │
+                ┌───────────┴───────────┐
+                ▼                       ▼
+          WAS Pod 1                 WAS Pod 2
+        FastAPI Container         FastAPI Container
+                │                       │
+                └───────────┬───────────┘
+                            │
+                            ▼
+                     Amazon RDS MySQL
+                      Multi-AZ 구성
+```
