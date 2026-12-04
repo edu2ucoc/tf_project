@@ -112,5 +112,11 @@ L infra                 : 인프라 구성
     L terraform.tfvars
 L k8s                   : 쿠버네티스 구성
     L app.yaml.tpl        : 인프라 구성후 참조할 리소스들 전달하기 위한 용도(템플릿) -> yaml에 전달되어 구성 완료됨
-L 스크립트파일(bat|sh)    : 인프라 구성, 이미지 구성등 연계 작업용
+
+L 스크립트파일(bat|sh)    : 인프라 구성, 이미지 구성등 연계 작업용, 리소스 
+접속 정보등, 시작 ~> 끝까지 전체 구성 담당
+    L apply-all.bat
+    L apply-all.sh
+    L destroy-all.bat
+    L destroy-all.sh
 ```
