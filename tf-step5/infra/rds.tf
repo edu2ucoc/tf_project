@@ -40,7 +40,7 @@ resource "aws_db_instance" "mysql" {
   # 디비의 위치 => vpc, 시크릿그룹, 서브넷, multi-az
   # AZ-a : primary mysql (운영용)
   # AZ-c : standby mysql (장애시 대응용)
-  multi_az = true
+  multi_az = false #true
   # 퍼블릭 IP 설정 -> 인터넷등 외부에서 엑세스 x
   publicly_accessible = false
   # 서브넷 그룹
