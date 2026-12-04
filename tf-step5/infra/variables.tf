@@ -35,15 +35,15 @@ variable "my_id" {
 variable "db_instance_class" {
   default     = "db.t3.micro"
   description = "DB 인스턴스 클레스값"
-  type        = string  
+  type        = string
 }
 variable "db_name" {
   default     = "appdb"
   description = "초기 생성될 데이터베이스 이름"
-  type        = string  
+  type        = string
 }
 variable "db_username" {
   default     = "admin"
   description = "RDS 관리자명"
-  type        = string  
+  type        = string
 }

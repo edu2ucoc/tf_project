@@ -121,7 +121,7 @@ resource "aws_route_table" "db" {
   tags = {
     Name = "${local.project}-db-rt"
   }
-  vpc_id = aws_vpc.main.id 
+  vpc_id = aws_vpc.main.id
 }
 # 11. private route table association
 resource "aws_route_table_association" "db" {
