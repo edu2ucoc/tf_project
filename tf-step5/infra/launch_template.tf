@@ -46,8 +46,14 @@ resource "aws_launch_template" "was" {
     name = aws_iam_instance_profile.ec2_ssm.name
   }
   user_data = base64encode( templatefile("${path.module}/userdata-was.sh.tftpl", 
-    { internal_alb_dns = aws_lb.internal.dns_name } ) 
-  )
+    { 
+        # rds 서비스를 통해서 동적으로 생성된 db의 정보 전달
+        db_host = 
+        db_port = 
+        db_name = 
+        db_user = 
+    }
+  ))
   tag_specifications {
     resource_type = "instance"
     tags = merge( local.common_tags, {
