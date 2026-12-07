@@ -62,7 +62,70 @@ resource "aws_subnet" "db" {
 # ───────────────────────────
 # nat gatway
 # ───────────────────────────
-
+resource "aws_eip" "nat" {
+  for_each = aws_subnet.public
+  domain   = "vpc"
+  tags = {
+    Name = "${local.cluster_name}-nat-eip-${upper(each.key)}"
+  }
+  depends_on = [ aws_internet_gateway.public ]
+}
+resource "aws_nat_gateway" "nat" {
+  for_each      = aws_subnet.public
+  allocation_id = aws_eip.nat[each.key].id
+  subnet_id     = each.value.id
+  tags = {
+    Name = "${local.cluster_name}-nat-gw-${upper(each.key)}"
+  }
+  depends_on = [
+    aws_internet_gateway.public
+  ]
+}
 # ───────────────────────────
 # route table/association
 # ───────────────────────────
+resource "aws_route_table" "public" {
+  tags = {
+    Name = "${local.cluster_name}-public-rt"
+  }
+  vpc_id = aws_vpc.main.id
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_internet_gateway.public.id
+  }
+}
+resource "aws_route_table_association" "public" {
+  # public 서브넷이 az 지원으로 2개로 변경되었음 -> 대응
+  for_each       = aws_subnet.public # 동적으로 2개 생성되어 있음
+  subnet_id      = each.value.id     # 서브넷은 각각(a,c)
+  route_table_id = aws_route_table.public.id
+}
+resource "aws_route_table" "app" {
+  for_each = aws_subnet.app
+  tags = {
+    Name = "${local.cluster_name}-private-rt-${upper(each.key)}"
+  }
+  vpc_id = aws_vpc.main.id
+  # az별로 라우트테이블과 nat 연결
+  route {
+    cidr_block = "0.0.0.0/0"
+    gateway_id = aws_nat_gateway.nat[each.key].id
+  }
+}
+resource "aws_route_table_association" "app" {
+  for_each       = aws_subnet.app
+  subnet_id      = each.value.id
+  route_table_id = aws_route_table.app[each.key].id
+}
+resource "aws_route_table" "db" {
+  for_each = aws_subnet.db
+  tags = {
+    Name = "${local.cluster_name}-db-rt"
+  }
+  vpc_id = aws_vpc.main.id
+}
+resource "aws_route_table_association" "db" {
+  for_each       = aws_subnet.db
+  subnet_id      = each.value.id
+  route_table_id = aws_route_table.db[each.key].id
+}
