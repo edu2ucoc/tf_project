@@ -41,8 +41,13 @@ resource "aws_eks_cluster" "main" {
   ]
   # 태그
   tags = {
+    Name = local.cluster_name
   }
   # 의존성
   depends_on = [ 
+    aws_iam_role_policy_attachment.eks_cluster,      # 권한 -> role 완성
+    aws_iam_role_policy_attachment.eks_auto_mode,    # 권한 -> role 완성
+    aws_route_table_association.app, # pod 베포된 네트워크 구성완료
+    aws_cloudwatch_log_group.eks     # 컨트롤 플레인 로그기록할 세팅 완료
   ]
 }
