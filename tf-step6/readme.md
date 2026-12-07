@@ -130,7 +130,7 @@ L scripts
         - Pod 내부에 컨테이너가 존재하므로, 컨테이너를 교체하는것과 같은 맥락
     - 빠른 확장
         - HPA가 트레픽, 자원 사용량 고려 => `Pod를 개수를 조절`
-            - AWS 오토 스케일링 그룹과 유사
+            - AWS 오토 스케일링 그룹의 정책 유사
     - 서비스 연결 단순화(트레픽 이동)
         - web pod 앞에 web service라는 고정 이름으로 접근
             - pod가 생성, 삭제 -> ip가 변경되더라고 web service다 앞에서 커버하여 전달
@@ -153,7 +153,11 @@ L scripts
 
 # 절차
 ```
-1. kubectl 설치
+1. kubectl 설치 > C:\terraform\kubectl.exe (path 자동 설정됨)
+```
+    # 윈도우
+    https://dl.k8s.io/release/v1.37.0/bin/windows/amd64/kubectl.exe
+```
 2. 테라폼을 이용하여서 인프라 구성
 3. 쿠버네티스 관련 app.yaml.tpl 작성
 ```
