@@ -3,14 +3,14 @@
 # ───────────────────────────
 locals {
   # 쿠버네티스 > 데이터 플레인 > 클러스터명
-  cluster_name  = "${var.project_name}-${var.environment}-ct"
+  cluster_name = "${var.project_name}-${var.environment}-ct"
   # 멀티 AZ (가용영역)
-  az_keys       = ["a","c"]
+  az_keys = ["a", "c"]
   # 퍼블릭 subnet의 az와 cidr 블럭 구성 (반복)
-  public_subnets= {
-    for index, key in local.az_keys: key => {
-        az   = var.availability_zones[index]
-        cidr = var.public_subnet_cidrs[index]
+  public_subnets = {
+    for index, key in local.az_keys : key => {
+      az   = var.availability_zones[index]
+      cidr = var.public_subnet_cidrs[index]
     }
   }
   # 출력값
@@ -23,16 +23,16 @@ locals {
   #   }
   # app 서브넷 
   app_subnets = {
-    for index, key in local.az_keys: key => {
-        az   = var.availability_zones[index]
-        cidr = var.app_subnet_cidrs[index]
+    for index, key in local.az_keys : key => {
+      az   = var.availability_zones[index]
+      cidr = var.app_subnet_cidrs[index]
     }
   }
   # db 서브넷 
-  db_subnets  = {
-    for index, key in local.az_keys: key => {
-        az   = var.availability_zones[index]
-        cidr = var.db_subnet_cidrs[index]
+  db_subnets = {
+    for index, key in local.az_keys : key => {
+      az   = var.availability_zones[index]
+      cidr = var.db_subnet_cidrs[index]
     }
   }
   # 공용 태그
