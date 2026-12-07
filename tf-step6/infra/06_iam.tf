@@ -32,7 +32,11 @@ resource "aws_iam_role" "eks_cluster" {
 }
 # 3. aws_iam_role_policy_attachment 추가정책 role 연결(resource)
 # 
-resource "aws_iam_role_policy_attachment" "eks_cluster" {  
+resource "aws_iam_role_policy_attachment" "eks_cluster" {
+    for_each    = local.eks_cluster_policies    
+    role        = aws_iam_role.eks_cluster.name
+    # 5번 반복하여 policy 세팅
+    policy_arn  = each.value
 }
 
 # EKS Auto Mode
@@ -60,4 +64,8 @@ resource "aws_iam_role" "eks_auto_mode" {
 }
 # 3. aws_iam_role_policy_attachment 추가정책 role 연결(resource)
 resource "aws_iam_role_policy_attachment" "eks_auto_mode" {  
+    for_each    = local.eks_auto_mode_policies
+    role        = aws_iam_role.eks_auto_mode.name
+    # 2번 반복하여 policy 세팅
+    policy_arn  = each.value
 }
