@@ -181,3 +181,15 @@ terraform -chdir=./tf-step6/infra fmt
 terraform -chdir=./tf-step6/infra validate
 terraform -chdir=./tf-step6/infra plan
 ```
+
+# iam 추가되는 권한
+```
+AmazonEKSClusterPolicy
+AmazonEKSComputePolicy
+AmazonEKSBlockStoragePolicyV2
+AmazonEKSLoadBalancingPolicy
+AmazonEKSNetworkingPolicy
+
+AmazonEKSWorkerNodeMinimalPolicy
+AmazonEC2ContainerRegistryPullOnly
+```
