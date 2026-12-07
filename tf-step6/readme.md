@@ -230,6 +230,7 @@ AmazonEC2ContainerRegistryPullOnly
 
 # kubectl을 이용한 연결 정보 
 ```
+# aws, kubectl를 이용하여 정보 획득
 output "kubeconfig_command" {
   value = "aws eks update-kubeconfig --region ${var.aws_region} --name ${aws_eks_cluster.main.name}"
 }
