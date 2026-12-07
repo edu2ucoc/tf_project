@@ -42,3 +42,22 @@ locals {
     ManageBy    = "Terraform"
   }
 }   
+
+# EKS Cluser 관련 추가 정책등
+locals {
+  eks_cluster_policies = {
+    cluster        = "arn:aws:iam::aws:policy/"
+    compute        = "arn:aws:iam::aws:policy/"
+    block_storage  = "arn:aws:iam::aws:policy/"
+    load_balancing = "arn:aws:iam::aws:policy/"
+    networking     = "arn:aws:iam::aws:policy/"
+  }
+}
+
+# 워커노드(ec2)관련, ECR Pull 관련 추가 정책등
+locals {
+  eks_auto_mode_policies = {
+    worker = "arn:aws:iam::aws:policy/"
+    ecr    = "arn:aws:iam::aws:policy/"
+  }
+}
