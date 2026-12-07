@@ -10,7 +10,10 @@ data "aws_iam_policy_document" "eks_cluster" {
     statement {
         effect  = "Allow" # 허가
         actions = [
+            # EKS 서비스가 해당 Role을 인수하여 이 Role 부여된 권한을 사용하도록 허용
             "sts:AssumeRole",
+            # Role 인수시 생성되는 세션(임시)에 태그를 추가할수 있도록 허용
+            # 권한 제어, 요청 주체 식별, 감사 추적용도
             "sts:TagSession"
         ]
         # EKS 서비스에서만 해당 역활을 사용하도록 허가
@@ -35,7 +38,7 @@ data "aws_iam_policy_document" "eks_auto_mode" {
         effect  = "Allow" # 허가
         actions = [
             "sts:AssumeRole",
-            "sts:TagSession"
+            #"sts:TagSession"
         ]
         principals {
             type        = "Service"
