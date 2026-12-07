@@ -38,6 +38,11 @@ resource "aws_eks_cluster" "main" {
   }
   # 컨트롤 플레인 로그 
   enabled_cluster_log_types = [
+    "api",               # API 요청
+    "audit",             # 누가 어떤 작업을 수행했는가 기록
+    "authenticator",     # AWS IAM 인증 처리        
+    "controllerManager", # Deployment, ReplicaSet 제어 > pod 수치/증감
+    "scheduler"          # Pod가 어떤 node에 배치되는가 기록
   ]
   # 태그
   tags = {
