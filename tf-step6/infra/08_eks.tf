@@ -34,7 +34,15 @@ resource "aws_eks_cluster" "main" {
   storage_config {    
   }
   # EKS가 사용하는 vpc, api 엔드포인트 설정
-  vpc_config {    
+  vpc_config {
+    subnet_ids = values(aws_subnet.app)[*].id
+    # VPC 내부에서 private eks api 엔드포인트 접속 허용
+    endpoint_private_access = true
+    # 로컬 PC에서 public eks api를 이용하여 엔드포인트 접속 허용 => OK
+    endpoint_public_access = true # CLI를 이용하여 접근
+    # kubectl을 통해 API 호출될때 어떤 cidr 영역에서 허가 할 것인가?
+    # 컨셉상 모든 대역 오픈, 실제는 개발자 pc, 사내에서만 접근 가능하도록 제한 할수 있음
+    public_access_cidrs = var.cluster_endpoint_public_access_cidrs  
   }
   # 컨트롤 플레인 로그 
   enabled_cluster_log_types = [
