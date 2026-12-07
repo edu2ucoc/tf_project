@@ -22,7 +22,17 @@ locals {
   #     ...
   #   }
   # app 서브넷 
-  app_subnets = 
+  app_subnets = {
+    for index, key in local.az_keys: key => {
+        az   = var.availability_zones[index]
+        cidr = var.app_subnet_cidrs[index]
+    }
+  }
   # db 서브넷 
-  db_subnets  = 
+  db_subnets  = {
+    for index, key in local.az_keys: key => {
+        az   = var.availability_zones[index]
+        cidr = var.db_subnet_cidrs[index]
+    }
+  }
 }   
