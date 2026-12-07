@@ -108,7 +108,7 @@ L infra                 : 인프라 구성
     L [*]08_eks.tf         : 쿠버네티스 구성, Auto mode 기반
 
     L [v]09_security.tf    : 보안그룹
-    L *10_ecr.tf         : web/was 이미지 저장소, 관리 정책 => ci/cd 연계
+    L [v]10_ecr.tf         : web/was 이미지 저장소, 관리 정책 => ci/cd 연계
     L 11_rds.tf         : mysql, secrets manager
     L 12_output.tf      : 접속정보, 기타 정보 출력 -> 스크립트파일이 사용
     L terraform.tfvars
