@@ -3,7 +3,7 @@
 # ───────────────────────────
 # db 전용 서브넷 그룹
 resource "aws_db_subnet_group" "mysql" {
-  name       = "${lower(local.cluster_name)}-db-subnet-group"
+  name = "${lower(local.cluster_name)}-db-subnet-group"
   # 동일 결과값
   #subnet_ids = [for subnet in aws_subnet.db : subnet.id]
   subnet_ids = values(aws_subnet.db)[*].id
@@ -18,22 +18,22 @@ resource "aws_db_instance" "mysql" {
   identifier = "${lower(local.cluster_name)}-mysql"
   # 엔진
   engine         = "mysql"
-  engine_version = "8.0"  
+  engine_version = "8.0"
   instance_class = var.db_instance_class
 
   # 저장공간 -> 20 Gib ~ 6133(?)
-  allocated_storage     = 20
+  allocated_storage = 20
   # 최대 증가 가능값 지정 (필요사 자동 증가)
   max_allocated_storage = 100
   # 범용 스토리지
-  storage_type          = "gp3"
+  storage_type = "gp3"
   # 스냅샷 사용시 암호화 설정
-  storage_encrypted     = true
+  storage_encrypted = true
 
   # 초기 디비명
-  db_name               = var.db_name
+  db_name = var.db_name
   # 초기 사용자명 -> 현재는 관리자명
-  username              = var.db_username
+  username = var.db_username
   # 초기 비번 직접 설정 => AWS Secrets Manager (최대보안)
   manage_master_user_password = true
 
