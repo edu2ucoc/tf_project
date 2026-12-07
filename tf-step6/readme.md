@@ -158,6 +158,14 @@ L scripts
     # 윈도우
     https://dl.k8s.io/release/v1.37.0/bin/windows/amd64/kubectl.exe
 ```
+    - kubernetes control 
+    - 클러스터 관리하고, 제어하기 위한 CLI 도구
+    - pod/컨터이너 배포, 리소스 생성/삭제, 상태 조회, 로그 확인등 (외부에서 가능)
+        ```
+            kubectl -> internet -> alb -> ingress -> api server(컨트롤플레인 소속) -> ...
+        ```
+    - 현재 스크립트에 명령어에 따른 작업들이 배치되어 있음
+
 2. 테라폼을 이용하여서 인프라 구성
 3. 쿠버네티스 관련 app.yaml.tpl 작성
 ```
