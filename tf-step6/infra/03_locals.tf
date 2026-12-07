@@ -41,7 +41,7 @@ locals {
     Environment = var.environment
     ManageBy    = "Terraform"
   }
-}   
+}
 
 # EKS Cluser 관련 추가 정책등
 locals {

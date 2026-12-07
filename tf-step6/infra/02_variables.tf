@@ -45,3 +45,12 @@ variable "db_subnet_cidrs" {
   description = "rds 전용 private subnet CIDR 목록"
   type        = list(string)
 }
+
+# ───────────────────────────
+# EKS
+# ───────────────────────────
+variable "kubernetes_version" {
+  default     = "1.35"
+  description = "최신버전 2단계 하위 사용->최신까지 변경"
+  type        = string
+}
