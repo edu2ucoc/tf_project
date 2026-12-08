@@ -235,3 +235,15 @@ output "kubeconfig_command" {
   value = "aws eks update-kubeconfig --region ${var.aws_region} --name ${aws_eks_cluster.main.name}"
 }
 ```
+
+
+# 실행
+- docker desktop 가동
+- 스크립트 실행
+```
+# 윈도우
+./scripts/apply-all-v2_test.bat
+
+# 맥
+./scripts/apply-all-v2_test.sh
+```
