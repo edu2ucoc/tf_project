@@ -88,21 +88,21 @@ spec:
 # Web Deployment : Web Pod 생성, 복구, 배포,..관리
 # ─────────────────────────────────────────────
 apiVersion: apps/v1
-kind: Deployment
+kind: Deployment                                      # 리소스 유형 (Pod 생성, 복구, 배포,..관리)
 metadata:
   name: web                                           # 리소스명 web, pod 관리
-  namespace: ${APP_NAMESPACE}
+  namespace: ${APP_NAMESPACE}                         # 리소스가 속할 네임스페이스
 spec:
-  replicas: 2
-  selector:
-    matchLabels:
-      app: web
-  template:
-    metadata:
-      labels:
-        app: web
-        tier: frontend
-    spec:
+  replicas: 2                                         # Deployment가 초기 구성할 목표 pod 개수
+  selector:                                           # 대상들중에 서칭
+    matchLabels:                                      # 라벨이 일치해야한다
+      app: web                                        # 라벨명은 web
+  template:                                           # Deployment가 실행할 pod의 설계도.
+    metadata:                                         # pod 메타데이터
+      labels:                                         # 라벨
+        app: web                                      # 어플리케이션 라벨 web -> 용도 식별용
+        tier: frontend                                # 티어 라벨 frontend   -> 계층 식별용
+    spec:                                             # pod 스펙 (컨테이너, 스케줄링) 설정
       topologySpreadConstraints:
         - maxSkew: 1
           minDomains: 2
@@ -111,13 +111,13 @@ spec:
           labelSelector:
             matchLabels:
               app: web
-      containers:
-        - name: web
-          image: ${WEB_IMAGE}
-          imagePullPolicy: Always
-          ports:
-            - name: http
-              containerPort: 80
+      containers:                                     # 컨테이너 구성
+        - name: web                                   # Pod 내부에 생성되는 컨테이너의 이름
+          image: ${WEB_IMAGE}                         # 컨테이너를 생성 => 이미지가 필요 => 주소 (bat에서 완성)
+          imagePullPolicy: Always                     # 컨테이너가 시작하면 레지스트리(ecr)에서 이미지 참조를 확인
+          ports:                                      # 컨테이너 내부 nginx 구동 => 특정 프로토콜 + 포트 오픈
+            - name: http                              # 프로토콜
+              containerPort: 80                       # 포트
           resources:
             requests:
               cpu: 50m
