@@ -31,10 +31,10 @@ metadata:
     ingressclass.kubernetes.io/is-default-class: "true"
 spec:
   controller: eks.amazonaws.com/alb
-  parameters:
+  parameters:                                             # IngressClass 리소스는 IngressClassParams 연결(리소스참조)
     apiGroup: eks.amazonaws.com
     kind: IngressClassParams
-    name: alb
+    name: alb                                             # 참조 대상 이름
 ---
 
 # ─────────────────────────────────────────────
@@ -45,20 +45,20 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: public-alb
-  namespace: ${APP_NAMESPACE}
+  name: public-alb                                # 리소스 최종 이름
+  namespace: ${APP_NAMESPACE}                     # 소속되는 이름 공간
 spec:
-  ingressClassName: alb
-  rules:
-    - http:
+  ingressClassName: alb                           # ingressClassName 지정 => alb => 연결
+  rules:                                          # 규칙 -> 트레픽의 통과 (HTTP, 80포트,.)
+    - http:                                       # http
         paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: web-service
-                port:
-                  number: 80
+          - path: /                               # url 경로
+            pathType: Prefix                      # 기준 경로를 기준으로 하위 경로까지 매칭
+            backend:                              # Ingress 뒤로 어디로 전달
+              service:                            # 서비스를 지정
+                name: web-service                 # 서비스의 이름이 web-service임
+                port:                             # 포트 지정
+                  number: 80                      # 80포트
 ---
 
 # 아래처럼 선언 => 상태로 관리 => 쿠버네티스의 컨트롤 플레인은 이 상태를 유지할려고 한다 => 오케스트레이션이 됨
