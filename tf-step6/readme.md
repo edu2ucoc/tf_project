@@ -241,9 +241,9 @@ output "kubeconfig_command" {
 - docker desktop 가동
 - 스크립트 실행
 ```
-# 윈도우
-./scripts/apply-all-v2_test.bat
+# 윈도우 (ps)
+./tf-step6/apply-all-v2_test.bat
 
 # 맥
-./scripts/apply-all-v2_test.sh
+./tf_step6/apply-all_test.sh
 ```
